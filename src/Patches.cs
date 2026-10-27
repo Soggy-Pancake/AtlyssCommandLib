@@ -183,19 +183,23 @@ internal static class Patches {
     [HarmonyPatch(typeof(PlayerMove), "Start")]
     [HarmonyPostfix]
     internal static void SendCommandList(PlayerMove __instance) {
-        Stopwatch sw = Stopwatch.StartNew();
-        if (!Player._mainPlayer.NC()?._isHostPlayer ?? true)
-            return;
+        try {
+            Stopwatch sw = Stopwatch.StartNew();
+            if (!Player._mainPlayer.NC()?._isHostPlayer ?? true)
+                return;
 
-        Player target = __instance.GetComponent<Player>();
-        if (target != null && target != Player._mainPlayer) {
-            Plugin.logger?.LogDebug("sending server command list!");
-            CodeTalkerNetwork.SendNetworkPacket(target, new ServerCommandPkt(), Compressors.CompressionType.Brotli);
-        }
+            Player target = __instance.GetComponent<Player>();
+            if (target != null && target != Player._mainPlayer) {
+                Plugin.logger?.LogDebug("sending server command list!");
+                CodeTalkerNetwork.SendNetworkPacket(target, new ServerCommandPkt(), default);
+            }
 
-        sw.Stop();
-        if (sw.Elapsed.Milliseconds > 5) { 
-            Plugin.logger?.LogWarning($"Sending command list to {target} took {sw.ElapsedMilliseconds}ms!");
+            sw.Stop();
+            if (sw.Elapsed.Milliseconds > 5) {
+                Plugin.logger?.LogWarning($"Sending command list to {target} took {sw.ElapsedMilliseconds}ms!");
+            }
+        } catch (Exception e) {
+            Plugin.logger?.LogError($"Error sending command list! " + e);
         }
     }
 
