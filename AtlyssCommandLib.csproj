@@ -58,7 +58,7 @@
 
 	<Target Name="FixNamespaces" BeforeTargets="BeforeBuild">
 		<Message Text="Setting AssemblyVersion to $(Version)" Importance="High" />
-		<Exec Command="python NamespaceFixer.py $(AssemblyName) src" WorkingDirectory="$(SolutionRoot)" />
+		<Exec Command="python namespaceFixer.py $(AssemblyName) src" WorkingDirectory="$(SolutionRoot)" />
 	</Target>
 	
 	<Target Name="AllignVersions" BeforeTargets="BeforeBuild">
