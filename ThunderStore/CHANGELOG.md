@@ -1,3 +1,8 @@
+## 0.0.8
+
+- Prevent exceptions when sending the server command list to clients preventing their player instance from correctly being set up.
+- Switch off of brotli compression due to CVE in .NET (Already disabled by codeyapper but thrown exception caused problems)
+
 ## 0.0.7
 
 - Refactor by Marioalexsan that improves compatibility with other mods
