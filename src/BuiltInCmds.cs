@@ -89,7 +89,7 @@ internal static class BuiltInCmds {
     }
 
     internal static bool ChatColorProtector(Caller caller, string[] args) {
-        // returns true to block command if it won't work
+        // returns false to block command if it won't work
         if (caller.isHost || caller.player != Player._mainPlayer) // We're server if we get someone else's command
             if (!Plugin.chatColorsInstalled) {
                 NotifyCaller(caller, "Chat Colors mod is not installed on the server. Cannot set chat color.", Color.red);

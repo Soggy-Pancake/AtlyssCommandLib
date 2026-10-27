@@ -30,6 +30,11 @@ public struct Caller {
 
     internal string cmdPrefix;
 
+    /// <summary>
+    /// Caller object representing the local player. This is useful to use NotifyCaller from anywhere for the local player.
+    /// </summary>
+    public static Caller localPlayer => new("", Player._mainPlayer);
+
     internal Caller(string prefix, Player? _player, bool console = false)
     {
         cmdPrefix = prefix;

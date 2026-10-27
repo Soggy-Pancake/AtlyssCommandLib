@@ -11,6 +11,7 @@ using CodeTalker;
 using static AtlyssCommandLib.API.CommandProvider;
 using static CodeTalker.Compressors;
 using static AtlyssCommandLib.API.Utils;
+using System.Diagnostics;
 
 namespace AtlyssCommandLib;
 internal static class Patches {
@@ -182,6 +183,7 @@ internal static class Patches {
     [HarmonyPatch(typeof(PlayerMove), "Start")]
     [HarmonyPostfix]
     internal static void SendCommandList(PlayerMove __instance) {
+        Stopwatch sw = Stopwatch.StartNew();
         if (!Player._mainPlayer.NC()?._isHostPlayer ?? true)
             return;
 
@@ -189,6 +191,11 @@ internal static class Patches {
         if (target != null && target != Player._mainPlayer) {
             Plugin.logger?.LogDebug("sending server command list!");
             CodeTalkerNetwork.SendNetworkPacket(target, new ServerCommandPkt(), Compressors.CompressionType.Brotli);
+        }
+
+        sw.Stop();
+        if (sw.Elapsed.Milliseconds > 5) { 
+            Plugin.logger?.LogWarning($"Sending command list to {target} took {sw.ElapsedMilliseconds}ms!");
         }
     }
 
